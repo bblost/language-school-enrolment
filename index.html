@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingua Nova Language School — English &amp; Asian Language Courses, Melbourne</title>
+<meta name="description" content="Lingua Nova Language School, Melbourne. General English, IELTS Preparation, Academic and Business English, plus Japanese, Korean and Mandarin classes. Enquire about 2027 intakes.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+  /* ===== 基础变量与重置 ===== */
+  :root{
+    --navy:#0f2540;
+    --navy-2:#17324f;
+    --navy-3:#204066;
+    --cream:#faf6ee;
+    --cream-2:#f2ebdd;
+    --paper:#ffffff;
+    --gold:#e2a53c;
+    --gold-deep:#a86f14;
+    --text:#1a2436;
+    --muted:#5a6679;
+    --line:#e3dbcb;
+    --line-soft:#efe8db;
+    --ok:#2f7d4f;
+    --err:#b3372c;
+    --radius:16px;
+    --shadow:0 18px 40px -24px rgba(15,37,64,.45);
+    --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em;}
+  p{margin:0;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold-deep);
+  }
+  .section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px);margin:14px 0 16px;}
+  .section-head p{color:var(--muted);font-size:16.5px;}
+
+  /* ===== 顶部导航（吸顶） ===== */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:60;
+    background:rgba(250,246,238,.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(227,219,203,.9);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    height:76px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-mark{
+    width:34px;height:34px;flex:0 0 34px;
+    border-radius:9px;
+    background:linear-gradient(150deg,var(--navy) 0%,var(--navy-3) 100%);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:17px;font-weight:700;
+    letter-spacing:0;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.01em;}
+  .brand-text .sub{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:14px;font-weight:500;color:#33415a;position:relative;padding:4px 0;transition:color .2s;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;
+    background:var(--gold);transition:width .25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--sans);font-size:14px;font-weight:600;
+    padding:13px 24px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;transition:transform .18s ease, background .2s, color .2s, box-shadow .2s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-gold{background:var(--gold);color:#2a1b02;box-shadow:0 10px 22px -14px rgba(168,111,20,.9);}
+  .btn-gold:hover{background:#eeb44f;}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-3);}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:rgba(15,37,64,.22);}
+  .btn-ghost:hover{border-color:var(--navy);background:rgba(15,37,64,.04);}
+  .btn-sm{padding:11px 20px;font-size:13px;}
+  .nav-toggle{
+    display:none;width:42px;height:42px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;cursor:pointer;
+    align-items:center;justify-content:center;
+  }
+  .nav-toggle span{display:block;width:17px;height:1.8px;background:var(--navy);position:relative;}
+  .nav-toggle span::before,.nav-toggle span::after{
+    content:"";position:absolute;left:0;width:17px;height:1.8px;background:var(--navy);
+  }
+  .nav-toggle span::before{top:-5.5px;}
+  .nav-toggle span::after{top:5.5px;}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:2px;
+    border-top:1px solid var(--line);background:var(--cream);padding:12px 28px 20px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:12px 4px;font-size:15px;font-weight:500;border-bottom:1px solid var(--line-soft);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 520px at 82% -12%, rgba(226,165,60,.20), transparent 62%),
+      radial-gradient(760px 460px at 6% 108%, rgba(32,64,102,.75), transparent 60%),
+      linear-gradient(168deg, #0d2038 0%, #0f2540 46%, #142c47 100%);
+    color:#f4efe4;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 30%, #000 25%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 25%, transparent 78%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;
+    padding:104px 0 112px;
+  }
+  .hero .eyebrow{color:var(--gold);}
+  .hero h1{
+    font-size:clamp(38px,5.2vw,64px);
+    margin:18px 0 22px;
+    color:#fdfaf3;
+    letter-spacing:-.02em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero-lead{font-size:17.5px;line-height:1.72;color:rgba(244,239,228,.78);max-width:520px;font-weight:300;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;}
+  .hero-actions .btn-ghost{color:#f4efe4;border-color:rgba(244,239,228,.34);}
+  .hero-actions .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(244,239,228,.7);}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:26px;margin-top:44px;
+    padding-top:26px;border-top:1px solid rgba(244,239,228,.14);
+  }
+  .hero-meta div{display:flex;flex-direction:column;gap:3px;}
+  .hero-meta .num{font-family:var(--serif);font-size:22px;color:#fff;}
+  .hero-meta .lbl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,228,.55);}
+
+  /* Hero 右侧卡片 */
+  .intake-card{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(244,239,228,.16);
+    border-radius:20px;
+    padding:30px 28px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 30px 60px -40px rgba(0,0,0,.8);
+  }
+  .intake-card .card-label{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;
+  }
+  .intake-card h3{font-size:24px;margin:10px 0 6px;color:#fdfaf3;}
+  .intake-card .card-sub{font-size:13.5px;color:rgba(244,239,228,.6);}
+  .intake-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:0;}
+  .intake-list li{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 0;border-top:1px solid rgba(244,239,228,.12);
+  }
+  .intake-list li span.k{font-size:13.5px;color:rgba(244,239,228,.72);}
+  .intake-list li span.v{font-size:13.5px;font-weight:600;color:#fff;text-align:right;}
+  .pill-open{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:#8fe0ad;background:rgba(143,224,173,.12);
+    border:1px solid rgba(143,224,173,.3);
+    padding:4px 10px;border-radius:999px;
+  }
+  .pill-open i{width:6px;height:6px;border-radius:50%;background:#8fe0ad;display:block;}
+
+  /* ===== 数据条 ===== */
+  .strip{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .strip-inner{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:34px 0;
+  }
+  .strip-item{
+    display:flex;flex-direction:column;gap:2px;
+    padding:0 26px;border-left:1px solid var(--line-soft);
+  }
+  .strip-item:first-child{border-left:0;padding-left:0;}
+  .strip-item .big{font-family:var(--serif);font-size:26px;color:var(--navy);}
+  .strip-item .cap{font-size:12.5px;color:var(--muted);letter-spacing:.02em;}
+
+  /* ===== 课程 ===== */
+  .courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .course-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 30px 28px;
+    display:flex;flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    position:relative;
+  }
+  .course-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d8cdb8;}
+  .course-card.featured{border-color:rgba(226,165,60,.6);background:linear-gradient(180deg,#fffdf7 0%,#fff 45%);}
+  .course-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+  .course-tag{
+    font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);background:var(--cream-2);
+    padding:5px 11px;border-radius:999px;
+  }
+  .course-card.featured .course-tag{color:#7a4f06;background:rgba(226,165,60,.18);}
+  .course-level{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .course-card h3{font-size:23px;margin:16px 0 10px;}
+  .course-desc{font-size:14.5px;color:var(--muted);line-height:1.68;margin-bottom:22px;}
+  .course-facts{
+    list-style:none;margin:0 0 24px;padding:20px 0 0;
+    border-top:1px dashed var(--line);
+    display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;
+  }
+  .course-facts li{display:flex;flex-direction:column;gap:1px;}
+  .course-facts .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93a0b2;}
+  .course-facts .v{font-size:14.5px;font-weight:600;color:#26344a;}
+  .course-foot{
+    margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-top:20px;border-top:1px solid var(--line-soft);
+  }
+  .price{display:flex;flex-direction:column;line-height:1.25;}
+  .price .amount{font-family:var(--serif);font-size:24px;color:var(--navy);}
+  .price .per{font-size:11.5px;color:var(--muted);letter-spacing:.04em;}
+
+  /* ===== 语言班选项 ===== */
+  .langs{background:var(--navy);color:#eef2f8;position:relative;overflow:hidden;}
+  .langs::before{
+    content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(226,165,60,.16),transparent 66%);
+  }
+  .langs .section-head{position:relative;}
+  .langs .section-head h2{color:#fdfaf3;}
+  .langs .section-head p{color:rgba(238,242,248,.68);}
+  .langs .eyebrow{color:var(--gold);}
+  .lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;}
+  .lang-card{
+    border:1px solid rgba(238,242,248,.14);
+    background:rgba(255,255,255,.045);
+    border-radius:14px;padding:26px 22px;
+    transition:background .25s, border-color .25s, transform .25s;
+    cursor:pointer;
+  }
+  .lang-card:hover,.lang-card.active{background:rgba(226,165,60,.12);border-color:rgba(226,165,60,.5);transform:translateY(-2px);}
+  .lang-code{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:11px;
+    background:rgba(255,255,255,.09);
+    font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--gold);
+    margin-bottom:16px;
+  }
+  .lang-card h3{font-size:20px;color:#fff;margin-bottom:8px;}
+  .lang-card p{font-size:13.5px;color:rgba(238,242,248,.66);line-height:1.6;}
+  .lang-tags{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(238,242,248,.12);display:flex;flex-direction:column;gap:8px;}
+  .lang-tags li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;}
+  .lang-tags .k{color:rgba(238,242,248,.5);}
+  .lang-tags .v{color:#fff;font-weight:500;}
+
+  /* ===== 报名表单 ===== */
+  .enrol{background:var(--cream);}
+  .enrol-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start;}
+  .enrol-aside h2{font-size:clamp(28px,3.2vw,40px);margin:14px 0 18px;}
+  .enrol-aside p{color:var(--muted);font-size:16px;margin-bottom:30px;}
+  .aside-steps{list-style:none;margin:0 0 34px;padding:0;display:flex;flex-direction:column;gap:20px;}
+  .aside-steps li{display:flex;gap:16px;align-items:flex-start;}
+  .aside-steps .n{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+    background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .aside-steps .t{font-size:14.5px;line-height:1.55;color:#33415a;}
+  .aside-steps .t strong{display:block;font-weight:600;color:var(--navy);font-size:14.5px;margin-bottom:2px;}
+  .contact-box{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;
+  }
+  .contact-box .cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93a0b2;margin-bottom:10px;display:block;}
+  .contact-box p{font-size:14px;color:#33415a;margin:0 0 4px;}
+  .contact-box p:last-child{margin-bottom:0;}
+
+  .form-panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:40px 40px 36px;
+    box-shadow:var(--shadow);
+  }
+  .form-panel h3{font-size:22px;margin-bottom:6px;}
+  .form-panel .form-sub{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:12.5px;font-weight:600;letter-spacing:.03em;color:#33415a;}
+  .field label .req{color:var(--err);margin-left:2px;}
+  .field input,.field select,.field textarea{
+    font-family:var(--sans);font-size:14.5px;color:var(--text);
+    background:#fdfbf7;
+    border:1px solid #ddd4c4;
+    border-radius:10px;
+    padding:12px 14px;
+    width:100%;
+    transition:border-color .18s, box-shadow .18s, background .18s;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235a6679' d='M1.4.6 6 5.2 10.6.6 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;background-size:11px;
+    padding-right:38px;
+  }
+  .field textarea{resize:vertical;min-height:96px;}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--gold);background:#fff;
+    box-shadow:0 0 0 3px rgba(226,165,60,.18);
+  }
+  .field.invalid input,.field.invalid select,.field.invalid textarea{
+    border-color:var(--err);background:#fdf5f4;
+  }
+  .err-msg{font-size:12px;color:var(--err);min-height:0;display:none;}
+  .field.invalid .err-msg{display:block;}
+  .consent{display:flex;align-items:flex-start;gap:10px;grid-column:1 / -1;margin-top:2px;}
+  .consent input{width:16px;height:16px;margin-top:3px;flex:0 0 16px;accent-color:var(--navy);}
+  .consent label{font-size:13px;color:var(--muted);line-height:1.55;font-weight:400;}
+  .form-actions{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:8px;flex-wrap:wrap;}
+  .form-actions .hint{font-size:12px;color:#93a0b2;}
+  .btn-submit{padding:14px 30px;}
+  .form-result{
+    display:none;grid-column:1 / -1;
+    border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.6;
+  }
+  .form-result.show{display:block;}
+  .form-result.ok{background:#eff7f1;border:1px solid #bcdcc7;color:#1f5f3a;}
+  .form-result.bad{background:#fdf1ef;border:1px solid #edc6c0;color:#8f2a20;}
+  .form-result strong{display:block;margin-bottom:3px;font-weight:600;}
+
+  /* ===== 页脚 ===== */
+  footer.site{background:#0b1b2e;color:rgba(238,242,248,.66);padding:60px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(238,242,248,.1);}
+  .foot-grid h4{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:600;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .foot-grid ul li,.foot-grid ul a{font-size:13.5px;color:rgba(238,242,248,.62);}
+  .foot-grid ul a:hover{color:var(--gold);}
+  .foot-brand .brand-text .name{color:#fff;}
+  .foot-brand .brand-text .sub{color:rgba(238,242,248,.42);}
+  .foot-brand p{font-size:13px;line-height:1.7;margin-top:16px;max-width:270px;color:rgba(238,242,248,.55);}
+  .foot-bottom{
+    padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:12px;color:rgba(238,242,248,.4);
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:48px;padding:84px 0 92px;}
+    .intake-card{max-width:460px;}
+    .enrol-inner{grid-template-columns:1fr;gap:44px;}
+    .lang-grid{grid-template-columns:repeat(2,1fr);}
+    .strip-inner{grid-template-columns:repeat(2,1fr);gap:24px 0;}
+    .strip-item:nth-child(3){border-left:0;padding-left:0;}
+  }
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-right .btn{display:none;}
+    .nav-toggle{display:flex;}
+    .courses-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .section{padding:68px 0;}
+    .wrap{padding:0 20px;}
+    .form-panel{padding:28px 22px 26px;}
+    .form-grid{grid-template-columns:1fr;}
+    .lang-grid{grid-template-columns:1fr;}
+    .strip-inner{grid-template-columns:1fr;gap:20px;}
+    .strip-item{border-left:0;padding-left:0;}
+    .hero-meta{gap:18px 24px;}
+    .course-facts{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .form-actions{flex-direction:column;align-items:stretch;}
+    .btn-submit{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="site">
+  <div class="wrap">
+    <div class="nav">
+      <a href="#top" class="brand" aria-label="Lingua Nova Language School home">
+        <span class="brand-mark">LN</span>
+        <span class="brand-text">
+          <span class="name">Lingua Nova</span>
+          <span class="sub">Language School</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#languages">Languages</a>
+        <a href="#enrol">Enrol</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#enrol" class="btn btn-navy btn-sm">Enquire now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#courses">Courses</a>
+    <a href="#languages">Languages</a>
+    <a href="#enrol">Enrol</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Melbourne · Est. 2009 · CRICOS 03821K</span>
+        <h1>Learn a language.<br>Open a <em>different</em> door.</h1>
+        <p class="hero-lead">
+          Small classes, qualified teachers and a clear pathway from your first lesson to university entry.
+          Choose the course that fits your goal — then tell us a little about yourself and we will reply within one working day.
+        </p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-gold">Explore courses</a>
+          <a href="#enrol" class="btn btn-ghost">Make an enquiry</a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="num">1,400+</span><span class="lbl">Students a year</span></div>
+          <div><span class="num">18</span><span class="lbl">Countries represented</span></div>
+          <div><span class="num">Max 14</span><span class="lbl">Students per class</span></div>
+        </div>
+      </div>
+
+      <aside class="intake-card" aria-label="Next intake information">
+        <span class="card-label">Next intake</span>
+        <h3>Term 1, 2027</h3>
+        <p class="card-sub">Applications close 18 December 2026</p>
+        <ul class="intake-list">
+          <li><span class="k">Classes begin</span><span class="v">12 January 2027</span></li>
+          <li><span class="k">Course length</span><span class="v">6 – 12 weeks</span></li>
+          <li><span class="k">Study mode</span><span class="v">On campus / hybrid</span></li>
+          <li><span class="k">Enrolment status</span><span class="v"><span class="pill-open"><i></i>Open</span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据条 ===== -->
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-inner">
+      <div class="strip-item"><span class="big">4.8 / 5</span><span class="cap">Average student rating</span></div>
+      <div class="strip-item"><span class="big">92%</span><span class="cap">Complete their course</span></div>
+      <div class="strip-item"><span class="big">1 : 14</span><span class="cap">Teacher to student ratio</span></div>
+      <div class="strip-item"><span class="big">24 h</span><span class="cap">Enquiry reply time</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 课程详情 ===== -->
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Course details</span>
+      <h2>Four pathways, one clear goal</h2>
+      <p>Every course below runs at our Melbourne campus. Fees are per week of study and include all course materials. Click a course to pre-fill the enquiry form.</p>
+    </div>
+
+    <div class="courses-grid">
+
+      <article class="course-card featured">
+        <div class="course-top">
+          <span class="course-tag">Most popular</span>
+          <span class="course-level">Elementary – Advanced</span>
+        </div>
+        <h3>General English</h3>
+        <p class="course-desc">Build everyday speaking, listening, reading and writing skills across six levels. New students take a short placement test on day one.</p>
+        <ul class="course-facts">
+          <li><span class="k">Duration</span><span class="v">10 weeks</span></li>
+          <li><span class="k">Hours</span><span class="v">20 / week</span></li>
+          <li><span class="k">Schedule</span><span class="v">Mon – Fri, 9:00 – 13:00</span></li>
+          <li><span class="k">Class size</span><span class="v">Max 14</span></li>
+        </ul>
+        <div class="course-foot">
+          <div class="price"><span class="amount">A$390</span><span class="per">per week</span></div>
+          <button class="btn btn-ghost btn-sm select-course" data-course="General English">Select this course</button>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-tag">University pathway</span>
+          <span class="course-level">Intermediate +</span>
+        </div>
+        <h3>IELTS Preparation</h3>
+        <p class="course-desc">Targeted preparation for all four IELTS bands, with weekly mock tests, individual feedback and a personalised band-score plan.</p>
+        <ul class="course-facts">
+          <li><span class="k">Duration</span><span class="v">8 weeks</span></li>
+          <li><span class="k">Hours</span><span class="v">22 / week</span></li>
+          <li><span class="k">Schedule</span><span class="v">Mon – Fri, 13:30 – 17:30</span></li>
+          <li><span class="k">Class size</span><span class="v">Max 12</span></li>
+        </ul>
+        <div class="course-foot">
+          <div class="price"><span class="amount">A$430</span><span class="per">per week</span></div>
+          <button class="btn btn-ghost btn-sm select-course" data-course="IELTS Preparation">Select this course</button>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-tag">Academic</span>
+          <span class="course-level">Upper-intermediate</span>
+        </div>
+        <h3>Academic English</h3>
+        <p class="course-desc">Essay structure, academic reading, referencing and seminar speaking — designed for students preparing to enter an Australian degree.</p>
+        <ul class="course-facts">
+          <li><span class="k">Duration</span><span class="v">12 weeks</span></li>
+          <li><span class="k">Hours</span><span class="v">18 / week</span></li>
+          <li><span class="k">Schedule</span><span class="v">Mon – Thu, 9:00 – 13:30</span></li>
+          <li><span class="k">Class size</span><span class="v">Max 14</span></li>
+        </ul>
+        <div class="course-foot">
+          <div class="price"><span class="amount">A$410</span><span class="per">per week</span></div>
+          <button class="btn btn-ghost btn-sm select-course" data-course="Academic English">Select this course</button>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-tag">Professional</span>
+          <span class="course-level">Upper-intermediate +</span>
+        </div>
+        <h3>Business English</h3>
+        <p class="course-desc">Meetings, negotiation, email writing and presentations. Evening classes for students who already work or intern during the day.</p>
+        <ul class="course-facts">
+          <li><span class="k">Duration</span><span class="v">6 weeks</span></li>
+          <li><span class="k">Hours</span><span class="v">7.5 / week</span></li>
+          <li><span class="k">Schedule</span><span class="v">Tue &amp; Thu, 18:00 – 21:00</span></li>
+          <li><span class="k">Class size</span><span class="v">Max 10</span></li>
+        </ul>
+        <div class="course-foot">
+          <div class="price"><span class="amount">A$465</span><span class="per">per week</span></div>
+          <button class="btn btn-ghost btn-sm select-course" data-course="Business English">Select this course</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 语言班选项 ===== -->
+<section class="section langs" id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Language class options</span>
+      <h2>Which language do you want to study?</h2>
+      <p>English streams run all year. Japanese, Korean and Mandarin run in six-week blocks with a fixed intake each term.</p>
+    </div>
+
+    <div class="lang-grid">
+      <article class="lang-card" data-language="English">
+        <div class="lang-code">EN</div>
+        <h3>English</h3>
+        <p>General, academic, exam and business streams taught by CELTA-qualified teachers.</p>
+        <ul class="lang-tags">
+          <li><span class="k">Levels</span><span class="v">6 (A1 – C1)</span></li>
+          <li><span class="k">Intakes</span><span class="v">Monthly</span></li>
+          <li><span class="k">Weekly hours</span><span class="v">18 – 22</span></li>
+        </ul>
+      </article>
+
+      <article class="lang-card" data-language="Japanese">
+        <div class="lang-code">JP</div>
+        <h3>Japanese</h3>
+        <p>Hiragana and katakana from week one, then JLPT N5 and N4 preparation.</p>
+        <ul class="lang-tags">
+          <li><span class="k">Levels</span><span class="v">4 (Beginner – N4)</span></li>
+          <li><span class="k">Intakes</span><span class="v">Jan / Apr / Jul / Oct</span></li>
+          <li><span class="k">Weekly hours</span><span class="v">6</span></li>
+        </ul>
+      </article>
+
+      <article class="lang-card" data-language="Korean">
+        <div class="lang-code">KR</div>
+        <h3>Korean</h3>
+        <p>Hangul in the first two weeks, conversation practice with native speakers.</p>
+        <ul class="lang-tags">
+          <li><span class="k">Levels</span><span class="v">4 (Beginner – TOPIK 2)</span></li>
+          <li><span class="k">Intakes</span><span class="v">Jan / Apr / Jul / Oct</span></li>
+          <li><span class="k">Weekly hours</span><span class="v">6</span></li>
+        </ul>
+      </article>
+
+      <article class="lang-card" data-language="Mandarin">
+        <div class="lang-code">ZH</div>
+        <h3>Mandarin</h3>
+        <p>Pinyin, tones and everyday conversation, with a business option from level 3.</p>
+        <ul class="lang-tags">
+          <li><span class="k">Levels</span><span class="v">5 (Beginner – HSK 4)</span></li>
+          <li><span class="k">Intakes</span><span class="v">Jan / Apr / Jul / Oct</span></li>
+          <li><span class="k">Weekly hours</span><span class="v">6</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 报名咨询表单 ===== -->
+<section class="section enrol" id="enrol">
+  <div class="wrap">
+    <div class="enrol-inner">
+
+      <div class="enrol-aside">
+        <span class="eyebrow">Enrolment enquiry</span>
+        <h2>Tell us where you want to go</h2>
+        <p>Fill in the form and our student adviser will reply within one working day with class availability, a fee estimate and the next steps.</p>
+
+        <ul class="aside-steps">
+          <li>
+            <span class="n">1</span>
+            <span class="t"><strong>Send your enquiry</strong>About two minutes of your time — no documents needed yet.</span>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <span class="t"><strong>Speak to an adviser</strong>A short call or email to confirm your level and start date.</span>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <span class="t"><strong>Placement test &amp; offer</strong>Take the free test, receive your offer letter and secure your place.</span>
+          </li>
+        </ul>
+
+        <div class="contact-box">
+          <span class="cap">Prefer to talk?</span>
+          <p>+61 3 9012 4480</p>
+          <p>admissions@linguanova.edu.au</p>
+          <p>Level 3, 118 Swanston Street, Melbourne VIC 3000</p>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <h3>Enrolment enquiry form</h3>
+        <p class="form-sub">Fields marked <span style="color:#b3372c">*</span> are required.</p>
+
+        <form id="enrolForm" novalidate>
+          <div class="form-grid">
+
+            <div class="field" data-field="fullName">
+              <label for="fullName">Full name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="e.g. Mei Lin Chen">
+              <span class="err-msg">Please enter your full name.</span>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+              <span class="err-msg">Please enter a valid email address.</span>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+61 4xx xxx xxx">
+              <span class="err-msg">Please enter a valid phone number.</span>
+            </div>
+
+            <div class="field" data-field="country">
+              <label for="country">Country of residence</label>
+              <input type="text" id="country" name="country" autocomplete="country-name" placeholder="e.g. China">
+              <span class="err-msg">Please enter your country.</span>
+            </div>
+
+            <div class="field" data-field="course">
+              <label for="course">Course of interest <span class="req">*</span></label>
+              <select id="course" name="course">
+                <option value="">Select a course</option>
+                <option value="General English">General English</option>
+                <option value="IELTS Preparation">IELTS Preparation</option>
+                <option value="Academic English">Academic English</option>
+                <option value="Business English">Business English</option>
+                <option value="Not sure yet">Not sure yet — please advise</option>
+              </select>
+              <span class="err-msg">Please choose a course.</span>
+            </div>
+
+            <div class="field" data-field="language">
+              <label for="language">Language class <span class="req">*</span></label>
+              <select id="language" name="language">
+                <option value="">Select a language</option>
+                <option value="English">English</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+                <option value="Mandarin">Mandarin</option>
+              </select>
+              <span class="err-msg">Please choose a language class.</span>
+            </div>
+
+            <div class="field full" data-field="startDate">
+              <label for="startDate">Preferred start date</label>
+              <select id="startDate" name="startDate">
+                <option value="">No preference</option>
+                <option value="Term 1, 2027 (12 Jan)">Term 1, 2027 — 12 January</option>
+                <option value="Term 2, 2027 (6 Apr)">Term 2, 2027 — 6 April</option>
+                <option value="Term 3, 2027 (6 Jul)">Term 3, 2027 — 6 July</option>
+                <option value="Term 4, 2027 (5 Oct)">Term 4, 2027 — 5 October</option>
+              </select>
+              <span class="err-msg">Please choose a start date.</span>
+            </div>
+
+            <div class="field full" data-field="message">
+              <label for="message">Your question or message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your current level, your goal, or anything else we should know."></textarea>
+              <span class="err-msg">Message is too long.</span>
+            </div>
+
+            <div class="consent field" data-field="consent">
+              <input type="checkbox" id="consent" name="consent">
+              <label for="consent">I agree to be contacted about my enquiry and have read the privacy notice. <span class="req">*</span></label>
+              <span class="err-msg" style="margin-left:0">Please tick the box so we can reply to you.</span>
+            </div>
+
+            <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <span class="hint">We reply within one working day. No spam.</span>
+              <button type="submit" class="btn btn-navy btn-submit">Submit enquiry</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <span class="brand-mark">LN</span>
+          <span class="brand-text">
+            <span class="name">Lingua Nova</span>
+            <span class="sub">Language School</span>
+          </span>
+        </div>
+        <p>An independent language school in the centre of Melbourne, teaching English and Asian languages to students from more than 18 countries.</p>
+      </div>
+
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#courses">General English</a></li>
+          <li><a href="#courses">IELTS Preparation</a></li>
+          <li><a href="#courses">Academic English</a></li>
+          <li><a href="#courses">Business English</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Languages</h4>
+        <ul>
+          <li><a href="#languages">English</a></li>
+          <li><a href="#languages">Japanese</a></li>
+          <li><a href="#languages">Korean</a></li>
+          <li><a href="#languages">Mandarin</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Campus</h4>
+        <ul>
+          <li>Level 3, 118 Swanston St</li>
+          <li>Melbourne VIC 3000</li>
+          <li>+61 3 9012 4480</li>
+          <li>admissions@linguanova.edu.au</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Lingua Nova Language School. Sample site for an academic project.</span>
+      <span>Front-end prototype — no data is sent or stored.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== 移动端菜单 ===== */
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+navToggle.addEventListener('click', function () {
+  const open = mobileMenu.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+mobileMenu.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ===== 元素引用 ===== */
+const form = document.getElementById('enrolForm');
+const resultBox = document.getElementById('formResult');
+const courseSelect = document.getElementById('course');
+const languageSelect = document.getElementById('language');
+
+function scrollToEnrol() {
+  const target = document.getElementById('enrol');
+  const headerOffset = 90;
+  const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+}
+
+/* ===== 课程卡片：预选课程并跳到表单 ===== */
+document.querySelectorAll('.select-course').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    courseSelect.value = btn.getAttribute('data-course');
+    clearError('course');
+    scrollToEnrol();
+    setTimeout(function () { courseSelect.focus({ preventScroll: true }); }, 520);
+  });
+});
+
+/* ===== 语言卡片：预选语言班 ===== */
+document.querySelectorAll('.lang-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    document.querySelectorAll('.lang-card').forEach(function (c) { c.classList.remove('active'); });
+    card.classList.add('active');
+    languageSelect.value = card.getAttribute('data-language');
+    clearError('language');
+    scrollToEnrol();
+  });
+});
+
+/* ===== 校验工具 ===== */
+function fieldWrap(name) {
+  return form.querySelector('[data-field="' + name + '"]');
+}
+
+function setError(name) {
+  const wrap = fieldWrap(name);
+  if (wrap) wrap.classList.add('invalid');
+}
+
+function clearError(name) {
+  const wrap = fieldWrap(name);
+  if (wrap) wrap.classList.remove('invalid');
+}
+
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value);
+}
+
+function showResult(type, title, body) {
+  resultBox.className = 'form-result show ' + type;
+  resultBox.innerHTML = '<strong></strong><span></span>';
+  resultBox.querySelector('strong').textContent = title;
+  resultBox.querySelector('span').textContent = body;
+}
+
+/* 输入时清除该字段错误 */
+['fullName', 'email', 'phone', 'country', 'course', 'language', 'message', 'consent'].forEach(function (name) {
+  const wrap = fieldWrap(name);
+  if (!wrap) return;
+  const input = wrap.querySelector('input, select, textarea');
+  if (!input) return;
+  const evt = (input.type === 'checkbox' || input.tagName === 'SELECT') ? 'change' : 'input';
+  input.addEventListener(evt, function () { clearError(name); });
+});
+
+/* ===== 提交：纯前端校验，不发送数据 ===== */
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  resultBox.className = 'form-result';
+
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const course = courseSelect.value;
+  const language = languageSelect.value;
+  const message = document.getElementById('message').value.trim();
+  const consent = document.getElementById('consent').checked;
+
+  let firstInvalid = null;
+
+  if (fullName.length < 2) { setError('fullName'); firstInvalid = firstInvalid || 'fullName'; } else { clearError('fullName'); }
+  if (!isEmail(email)) { setError('email'); firstInvalid = firstInvalid || 'email'; } else { clearError('email'); }
+  if (phone && phone.replace(/\D/g, '').length < 6) { setError('phone'); firstInvalid = firstInvalid || 'phone'; } else { clearError('phone'); }
+  if (!course) { setError('course'); firstInvalid = firstInvalid || 'course'; } else { clearError('course'); }
+  if (!language) { setError('language'); firstInvalid = firstInvalid || 'language'; } else { clearError('language'); }
+  if (message.length > 600) { setError('message'); firstInvalid = firstInvalid || 'message'; }
+  if (!consent) { setError('consent'); firstInvalid = firstInvalid || 'consent'; } else { clearError('consent'); }
+
+  if (firstInvalid) {
+    showResult('bad', 'Please check the form', 'Some required details are missing or incorrect. They are marked in red above.');
+    const el = fieldWrap(firstInvalid).querySelector('input, select, textarea');
+    if (el) el.focus({ preventScroll: true });
+    fieldWrap(firstInvalid).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  showResult(
+    'ok',
+    'Thank you, ' + fullName.split(' ')[0] + '!',
+    'Your enquiry about ' + course + ' (' + language + ') has been recorded. An adviser will reply to ' + email + ' within one working day.'
+  );
+
+  form.reset();
+  document.querySelectorAll('.lang-card').forEach(function (c) { c.classList.remove('active'); });
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+</body>
+</html>
